@@ -1,7 +1,48 @@
 @import "tailwindcss";
 
+/* ── Light theme overrides ── */
+[data-theme="light"] {
+  --color-background: #f8f9fa;
+  --color-on-background: #495057;
+  --color-surface: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-hover: #f1f3f5;
+  --color-surface-elevated: #ffffff;
+  --color-on-surface: #212529;
+  --color-on-surface-variant: #495057;
+  --color-muted: #868e96;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ── High-contrast theme overrides ── */
+[data-theme="high-contrast"] {
+  --color-background: #000000;
+  --color-on-background: #ffffff;
+  --color-surface: #111111;
+  --color-surface-container: #111111;
+  --color-surface-container-hover: #1a1a1a;
+  --color-surface-elevated: #1a1a1a;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #e0e0e0;
+  --color-muted: #aaaaaa;
+  --color-primary: #00ff88;
+  --color-primary-hover: #00cc6a;
+  --color-primary-active: #00aa55;
+  --color-border: rgba(255, 255, 255, 0.15);
+  --color-border-hover: rgba(255, 255, 255, 0.25);
+  --color-border-primary: rgba(0, 255, 136, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.8);
+}
+
 @theme {
-  /* ── Colors ── */
   --color-primary: #22b865;
   --color-primary-hover: #1ea359;
   --color-primary-active: #1a8e4d;
@@ -74,6 +115,13 @@
   --radius-3xl: 24px;
   --radius-full: 9999px;
 
+  /* ── Z-Index ── */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-navbar: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
   /* ── Shadows (soft only) ── */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -89,13 +137,6 @@
   --blur-xl: 24px;
   --blur-2xl: 40px;
   --blur-3xl: 60px;
-
-  /* ── Z-Index ── */
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-navbar: 300;
-  --z-modal: 400;
-  --z-toast: 500;
 
   /* ── Opacity ── */
   --opacity-hover: 0.8;
@@ -206,3 +247,11 @@
     }
   }
 }
+
+/* ── Z-Index utility classes ── */
+.z-dropdown { z-index: var(--z-dropdown); }
+.z-sticky { z-index: var(--z-sticky); }
+.z-navbar { z-index: var(--z-navbar); }
+.z-modal { z-index: var(--z-modal); }
+.z-toast { z-index: var(--z-toast); }
+

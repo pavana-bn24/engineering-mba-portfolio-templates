@@ -40,6 +40,7 @@ export function CaseStudyDetail({ caseStudy, isOpen, onClose, contact, labels }:
           aria-modal="true"
           aria-label={`Case study details: ${caseStudy?.title || ""}`}
           onClick={onClose}
+          onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}

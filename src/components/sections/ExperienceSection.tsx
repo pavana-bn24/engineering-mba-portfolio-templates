@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { Building2, GraduationCap, FlaskConical, HeartHandshake } from "lucide-react";
+import { Building2, GraduationCap, FlaskConical, HeartHandshake, Plus } from "lucide-react";
 import { SectionTitle, Container, Card, Badge, Text } from "../ui";
 import { staggerContainer, staggerItem } from "../../animations";
 import { useScrollReveal } from "../../hooks";
+import { formatTechList } from "../../utils";
+import { usePortfolio } from "../../context/PortfolioContext";
 import type { Experience } from "../../types";
 
 interface ExperienceSectionProps {
@@ -25,20 +27,31 @@ const typeLabels: Record<string, string> = {
   volunteer: "Volunteer",
 };
 
-function formatTechList(techs: string[]): string {
-  if (techs.length === 0) return "";
-  const shown = techs.slice(0, 5);
-  const extra = techs.length - 5;
-  const list = shown.join(" · ");
-  return extra > 0 ? `${list} · +${extra}` : list;
-}
-
 export function ExperienceSection({ experience, labels }: ExperienceSectionProps) {
-  if (experience.length === 0) return null;
+  const { setViewMode } = usePortfolio();
   const { ref, isVisible } = useScrollReveal();
 
+  if (experience.length === 0) {
+    return (
+      <section className="py-28 bg-white/[0.015]">
+        <Container>
+          <SectionTitle title={labels.title} subtitle={labels.subtitle} />
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <div className="w-12 h-12 rounded-full bg-primary/[0.06] flex items-center justify-center mb-4">
+              <Building2 size={20} className="text-primary/40" />
+            </div>
+            <p className="text-sm text-muted mb-3">No experience entries yet</p>
+            <button onClick={() => setViewMode("edit")} className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-primary/70 transition-colors">
+              <Plus size={12} /> Add experience in Edit mode
+            </button>
+          </div>
+        </Container>
+      </section>
+    );
+  }
+
   return (
-    <section id="experience" className="py-28 bg-white/[0.015]">
+    <section className="py-28 bg-white/[0.015]">
       <Container>
         <SectionTitle title={labels.title} subtitle={labels.subtitle} />
 

@@ -1,12 +1,27 @@
 # Customization Guide
 
-## Quick Customization Checklist
+## No-Code (Student Mode)
+
+Enable **Student Mode** from the navigation bar. This provides visual forms for all editing:
+
+1. **Edit Content** — forms for personal info, education, skills, experience, projects/case studies, proof of work, resume
+2. **Upload Files** — drag & drop resumes, certificates, project documents, reports, presentations, images
+3. **Customization Panel** — click the palette icon (bottom-right) to change accent color, border radius, card density, and section spacing
+4. **Section Management** — in edit mode, hover over any section to show/hide, collapse/expand, or reorder it
+
+All changes are saved automatically to browser localStorage.
+
+## Source Code (Advanced)
+
+For full control, edit the data files directly.
+
+### Quick Customization Checklist
 
 - [ ] Change name and bio in `src/data/engineering.ts` and `src/data/mba.ts`
 - [ ] Update avatar URLs
 - [ ] Replace sample projects with your own
 - [ ] Update social links
-- [ ] Change the accent color in `src/index.css`
+- [ ] Change the accent color in `src/index.css` or via the Customization Panel
 - [ ] Modify the domain toggle labels in `src/pages/PortfolioTemplate.tsx`
 - [ ] Add your resume PDF to `public/` and update the URL
 

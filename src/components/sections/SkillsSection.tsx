@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
+import { Code2, Plus } from "lucide-react";
 import { SectionTitle, Container, Card } from "../ui";
 import { staggerContainer, staggerItem } from "../../animations";
 import { useScrollReveal } from "../../hooks";
+import { usePortfolio } from "../../context/PortfolioContext";
 import type { Skill } from "../../types";
 
 interface SkillsSectionProps {
@@ -11,8 +13,27 @@ interface SkillsSectionProps {
 }
 
 export function SkillsSection({ skills, title, subtitle }: SkillsSectionProps) {
-  if (skills.length === 0) return null;
+  const { setViewMode } = usePortfolio();
   const { ref, isVisible } = useScrollReveal();
+
+  if (skills.length === 0) {
+    return (
+      <section className="py-28 bg-white/[0.015]">
+        <Container>
+          <SectionTitle title={title} subtitle={subtitle} />
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <div className="w-12 h-12 rounded-full bg-primary/[0.06] flex items-center justify-center mb-4">
+              <Code2 size={20} className="text-primary/40" />
+            </div>
+            <p className="text-sm text-muted mb-3">No skills added yet</p>
+            <button onClick={() => setViewMode("edit")} className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-primary/70 transition-colors">
+              <Plus size={12} /> Add skills in Edit mode
+            </button>
+          </div>
+        </Container>
+      </section>
+    );
+  }
 
   const grouped = skills.reduce<Record<string, Skill[]>>((acc, skill) => {
     const cat = skill.category || "General";
@@ -22,7 +43,7 @@ export function SkillsSection({ skills, title, subtitle }: SkillsSectionProps) {
   }, {});
 
   return (
-    <section id="skills" className="py-28 bg-white/[0.015]">
+    <section className="py-28 bg-white/[0.015]">
       <Container>
         <SectionTitle title={title} subtitle={subtitle} />
 

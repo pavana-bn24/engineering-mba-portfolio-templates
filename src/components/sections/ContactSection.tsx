@@ -24,7 +24,7 @@ export function ContactSection({ personalInfo, labels }: ContactSectionProps) {
   ];
 
   return (
-    <section id="contact" className="py-28">
+    <section className="py-28">
       <Container>
         <SectionTitle title={labels.title} subtitle={labels.subtitle} align="center" />
 
@@ -57,10 +57,8 @@ export function ContactSection({ personalInfo, labels }: ContactSectionProps) {
               if (isClickable) {
                 return (
                   <motion.div key={item.label} variants={staggerItem}>
-                    <a href={item.href} target={item.isExternal ? "_blank" : undefined} rel={item.isExternal ? "noopener noreferrer" : undefined} className="block focus-visible:outline-none">
-                      <div className="focus-visible:ring-2 focus-visible:ring-primary/30 rounded-xl">
-                        {content}
-                      </div>
+                    <a href={item.href} target={item.isExternal ? "_blank" : undefined} rel={item.isExternal ? "noopener noreferrer" : undefined} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 rounded-xl">
+                      {content}
                     </a>
                   </motion.div>
                 );

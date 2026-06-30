@@ -8,3 +8,4 @@ export { ProofOfWorkSection } from './ProofOfWorkSection';
 export { AchievementsSection } from './AchievementsSection';
 export { ResumeSection } from './ResumeSection';
 export { ContactSection } from './ContactSection';
+export { SectionManagementControls } from './SectionManagementControls';

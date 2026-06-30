@@ -78,9 +78,11 @@ export interface Project {
   keyLearnings: string[];
   timeline: string;
   status: "completed" | "in-progress" | "maintained";
-  teamSize: number;
+  teamSize?: number;
   role: string;
   duration: string;
+  difficulty?: "beginner" | "intermediate" | "advanced" | "expert";
+  documentation?: string;
   references?: string[];
   contactLinks?: ContactLinks;
 }
@@ -105,6 +107,7 @@ export interface CaseStudy {
   riskAssessment: string;
   recommendations: string[];
   outcome: string;
+  businessImpact?: string;
   presentationLink?: string;
   pdfLink?: string;
   supportingDocs?: string[];
@@ -121,6 +124,9 @@ export interface ProofOfWorkItem {
   type: string;
   thumbnail: string;
   content: string;
+  pinned?: boolean;
+  featured?: boolean;
+  order?: number;
 }
 
 export interface Achievement {
@@ -180,7 +186,7 @@ export interface MBAData {
 export interface Labels {
   nav: { brand: string; items: { id: string; label: string }[]; engineering: string; mba: string; engineeringShort: string; mbaShort: string };
   footer: { about: string; contact: string; resume: string };
-  hero: { badge: string; downloadResume: string; github: string; linkedin: string; portfolio: string };
+  hero: { badge: string; templateSubtitle?: string; downloadResume: string; github: string; linkedin: string; portfolio: string };
   about: { title: string; subtitle: string; introduction: string; objective: string; education: string; details: string; experience: string; role: string; focus: string; location: string; languages: string; availability: string };
   experience: { title: string; subtitle: string; stack: string };
   featuredProjects: { title: string; subtitle: string; techLabel: string; viewDetails: string };
@@ -195,3 +201,87 @@ export interface Labels {
 }
 
 export type PortfolioData = EngineeringData | MBAData;
+
+/* ── Version 2 types ── */
+
+export type ThemeMode = "dark" | "light" | "high-contrast";
+
+export type ViewMode = "view" | "edit" | "upload";
+
+export type TemplateVariant = "modern" | "minimal" | "corporate" | "creative";
+
+export interface UploadedFile {
+  id: string;
+  name: string;
+  type: "resume" | "certificate" | "project-doc" | "report" | "presentation" | "image" | "other";
+  file: File;
+  uploadedAt: number;
+}
+
+export interface ConnectedUrl {
+  id: string;
+  label: string;
+  url: string;
+  type: "github" | "linkedin" | "portfolio" | "other";
+}
+
+export interface WorkspaceState {
+  files: UploadedFile[];
+  urls: ConnectedUrl[];
+}
+
+/* ── Version 3 types ── */
+
+export type SectionId = "hero" | "about" | "skills" | "experience" | "featured-work" | "proof-of-work" | "achievements" | "resume" | "contact";
+
+export interface SectionConfig {
+  id: SectionId;
+  label: string;
+  visible: boolean;
+  collapsed: boolean;
+}
+
+export type BorderRadius = "sm" | "md" | "lg";
+export type CardDensity = "comfortable" | "compact";
+export type SectionSpacing = "normal" | "spacious";
+
+export interface TemplateCustomization {
+  accentColor: string;
+  borderRadius: BorderRadius;
+  cardDensity: CardDensity;
+  sectionSpacing: SectionSpacing;
+}
+
+export const DEFAULT_CUSTOMIZATION: TemplateCustomization = {
+  accentColor: "#22b865",
+  borderRadius: "md",
+  cardDensity: "comfortable",
+  sectionSpacing: "normal",
+};
+
+export const SECTION_LABELS: Record<SectionId, string> = {
+  hero: "Hero",
+  about: "About",
+  skills: "Skills",
+  experience: "Experience",
+  "featured-work": "Featured Work",
+  "proof-of-work": "Work Showcase",
+  achievements: "Achievements",
+  resume: "Resume",
+  contact: "Contact",
+};
+
+export function defaultSectionConfigs(domain: Domain): SectionConfig[] {
+  const isEng = domain === "engineering";
+  return [
+    { id: "hero", label: "Hero", visible: true, collapsed: false },
+    { id: "about", label: "About", visible: true, collapsed: false },
+    { id: "skills", label: "Skills", visible: true, collapsed: false },
+    { id: "experience", label: "Experience", visible: true, collapsed: false },
+    { id: "featured-work", label: isEng ? "Projects" : "Case Studies", visible: true, collapsed: false },
+    { id: "proof-of-work", label: "Work Showcase", visible: true, collapsed: false },
+    { id: "achievements", label: "Achievements", visible: true, collapsed: false },
+    { id: "resume", label: "Resume", visible: true, collapsed: false },
+    { id: "contact", label: "Contact", visible: true, collapsed: false },
+  ];
+}

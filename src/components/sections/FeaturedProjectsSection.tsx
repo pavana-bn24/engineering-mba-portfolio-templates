@@ -1,8 +1,11 @@
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, GitBranch, ArrowUpRight } from "lucide-react";
+import { ExternalLink, GitBranch, ArrowUpRight, Search, X, Plus, Code2 } from "lucide-react";
 import { SectionTitle, Container, Card } from "../ui";
 import { staggerContainer, staggerItem } from "../../animations";
 import { useScrollReveal } from "../../hooks";
+import { formatTechList } from "../../utils";
+import { usePortfolio } from "../../context/PortfolioContext";
 import type { Project } from "../../types";
 
 function deriveCategory(project: Project): string {
@@ -16,14 +19,6 @@ function deriveCategory(project: Project): string {
   return "Engineering";
 }
 
-function formatTechList(techs: string[]): string {
-  if (techs.length === 0) return "";
-  const shown = techs.slice(0, 4);
-  const extra = techs.length - 4;
-  const list = shown.join(" · ");
-  return extra > 0 ? `${list} · +${extra}` : list;
-}
-
 interface FeaturedProjectsSectionProps {
   projects: Project[];
   onProjectClick: (project: Project) => void;
@@ -31,13 +26,87 @@ interface FeaturedProjectsSectionProps {
 }
 
 export function FeaturedProjectsSection({ projects, onProjectClick, labels }: FeaturedProjectsSectionProps) {
-  if (projects.length === 0) return null;
+  const { setViewMode } = usePortfolio();
   const { ref, isVisible } = useScrollReveal();
+  const [search, setSearch] = useState("");
+  const [techFilter, setTechFilter] = useState("");
+
+  if (projects.length === 0) {
+    return (
+      <section className="py-28">
+        <Container>
+          <SectionTitle title={labels.title} subtitle={labels.subtitle} />
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <div className="w-12 h-12 rounded-full bg-primary/[0.06] flex items-center justify-center mb-4">
+              <Code2 size={20} className="text-primary/40" />
+            </div>
+            <p className="text-sm text-muted mb-3">No projects yet</p>
+            <button onClick={() => setViewMode("edit")} className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-primary/70 transition-colors">
+              <Plus size={12} /> Add projects in Edit mode
+            </button>
+          </div>
+        </Container>
+      </section>
+    );
+  }
+  const allTechnologies = useMemo(() => {
+    const techs = new Set<string>();
+    projects.forEach((p) => p.technologies.forEach((t) => techs.add(t)));
+    return Array.from(techs).sort();
+  }, [projects]);
+
+  const filtered = useMemo(() => {
+    let result = projects;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      result = result.filter((p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.shortDescription.toLowerCase().includes(q) ||
+        p.technologies.some((t) => t.toLowerCase().includes(q))
+      );
+    }
+    if (techFilter) {
+      result = result.filter((p) => p.technologies.includes(techFilter));
+    }
+    return result;
+  }, [projects, search, techFilter]);
 
   return (
-    <section id="featured-work" className="py-28">
+    <section className="py-28">
       <Container>
         <SectionTitle title={labels.title} subtitle={labels.subtitle} />
+
+        {/* Search & Filter */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8" role="search" aria-label="Filter projects">
+          <div className="relative flex-1 max-w-xs">
+            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted/50" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search projects..."
+              aria-label="Search projects"
+              className="w-full pl-9 pr-8 py-2 bg-white/[0.04] border border-border rounded-lg text-xs text-on-surface placeholder:text-muted/50 focus:outline-none focus:border-border-primary"
+            />
+            {search && (
+              <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted/40 hover:text-muted transition-colors" aria-label="Clear search">
+                <X size={12} />
+              </button>
+            )}
+          </div>
+          <select
+            value={techFilter}
+            onChange={(e) => setTechFilter(e.target.value)}
+            aria-label="Filter by technology"
+            className="px-3 py-2 bg-white/[0.04] border border-border rounded-lg text-xs text-on-surface focus:outline-none focus:border-border-primary"
+          >
+            <option value="">All Technologies</option>
+            {allTechnologies.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+          <span className="text-[10px] text-muted/60">{filtered.length} of {projects.length} projects</span>
+        </div>
 
         <motion.div
           ref={ref}
@@ -46,7 +115,7 @@ export function FeaturedProjectsSection({ projects, onProjectClick, labels }: Fe
           animate={isVisible ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
-          {projects.map((project) => (
+          {filtered.map((project) => (
             <motion.div key={project.id} variants={staggerItem}>
               <div
                   role="button"
@@ -123,12 +192,12 @@ export function FeaturedProjectsSection({ projects, onProjectClick, labels }: Fe
                   {/* Tech stack */}
                   <div className="text-[10px] text-muted font-medium leading-relaxed pt-1">
                     <span className="text-muted/60">{labels.techLabel}</span>
-                    {formatTechList(project.technologies)}
+                    {formatTechList(project.technologies, 4)}
                   </div>
 
                   {/* Metadata + View Details */}
                   <div className="flex items-center justify-between pt-3 mt-auto border-t border-border">
-                    <span className="text-[10px] text-muted">{project.role} · {project.duration}</span>
+                    <span className="text-[10px] text-muted">{[project.role, project.duration, project.teamSize ? `Team: ${project.teamSize}` : "", project.difficulty ? project.difficulty.charAt(0).toUpperCase() + project.difficulty.slice(1) : ""].filter(Boolean).join(" · ")}</span>
                     <button
                       onClick={(e) => { e.stopPropagation(); onProjectClick(project); }}
                       className="flex items-center gap-1 text-[10px] font-medium text-primary/70 hover:text-primary transition-colors"

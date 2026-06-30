@@ -31,6 +31,7 @@ export function ProjectDetail({ project, isOpen, onClose, contact, labels }: Pro
           aria-modal="true"
           aria-label={`Project details: ${project?.title || ""}`}
           onClick={onClose}
+          onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -136,7 +137,7 @@ export function ProjectDetail({ project, isOpen, onClose, contact, labels }: Pro
                       {project.workflowDiagram && (
                         <div>
                           <Heading as={5} className="mb-3 text-xs font-medium text-muted/70 uppercase tracking-wider">{labels.workflow}</Heading>
-                          <Text variant="small" className="font-mono text-xs leading-relaxed text-muted/80">{project.workflowDiagram}</Text>
+                          <Text variant="small" className="font-mono text-xs leading-relaxed whitespace-pre-line text-muted/80">{project.workflowDiagram}</Text>
                         </div>
                       )}
                     </div>

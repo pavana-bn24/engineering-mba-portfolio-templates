@@ -2,14 +2,14 @@ import type { MBAData } from "../types";
 
 export const mbaData: MBAData = {
   personalInfo: {
-    name: "Sarah Mitchell",
-    title: "MBA Candidate",
+    name: "Student Name",
+    title: "Sample MBA Student",
     tagline: "Strategy Consultant · Business Analyst · Growth Leader",
-    email: "sarah.mitchell@example.com",
-    phone: "+1 (555) 987-6543",
-    location: "New York, NY",
+    email: "student@example.com",
+    phone: "+1 (555) 000-0000",
+    location: "Your Location",
     avatar: "",
-    bio: "Strategic thinker with a passion for solving complex business problems. Experience in management consulting, market analysis, and driving growth initiatives for Fortune 500 companies.",
+    bio: "Strategic thinker with a passion for solving complex business problems. Experience in management consulting, market analysis, and driving growth initiatives.",
     socialLinks: [
       { platform: "LinkedIn", url: "#" },
       { platform: "Twitter", url: "#" },
@@ -17,8 +17,8 @@ export const mbaData: MBAData = {
     ],
   },
   aboutMeta: {
-    yearsOfExperience: "3+",
-    currentRole: "MBA Candidate",
+    yearsOfExperience: "X+",
+    currentRole: "Sample MBA Student",
     languages: ["English (Native)", "Spanish (Fluent)", "French (Conversational)"],
     availability: "Available Aug 2025",
     specialization: "Strategy · Consulting · FinTech",
@@ -412,19 +412,20 @@ export const mbaData: MBAData = {
         { id: "skills", label: "Skills" },
         { id: "experience", label: "Experience" },
         { id: "featured-work", label: "Featured Work" },
-        { id: "proof-of-work", label: "Proof of Work" },
+        { id: "proof-of-work", label: "Work Showcase" },
         { id: "achievements", label: "Achievements" },
         { id: "resume", label: "Resume" },
         { id: "contact", label: "Contact" },
       ],
       engineering: "Engineering",
       mba: "MBA",
-      engineeringShort: "Eng",
+      engineeringShort: "Engineering",
       mbaShort: "MBA",
     },
     footer: { about: "About", contact: "Contact", resume: "Resume" },
     hero: {
-      badge: "MBA Candidate",
+      badge: "Sample MBA Student",
+      templateSubtitle: "Reusable MBA Portfolio Template",
       downloadResume: "Download Resume",
       github: "GitHub",
       linkedin: "LinkedIn",
@@ -448,7 +449,7 @@ export const mbaData: MBAData = {
     experience: {
       title: "Experience",
       subtitle: "Professional background",
-      stack: "Stack: ",
+      stack: "Skills: ",
     },
     featuredProjects: {
       title: "Featured Projects",
@@ -462,7 +463,7 @@ export const mbaData: MBAData = {
       frameworksLabel: "Frameworks: ",
       viewDetails: "View Details",
     },
-    proofOfWork: { title: "Proof of Work", subtitle: "Work samples and contributions" },
+    proofOfWork: { title: "Work Showcase", subtitle: "Projects and contributions" },
     achievements: { title: "Achievements", subtitle: "Awards and recognition" },
     resume: {
       title: "Resume",

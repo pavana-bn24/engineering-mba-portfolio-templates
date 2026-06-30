@@ -17,4 +17,21 @@ export type {
   MBAData,
   PortfolioData,
   Labels,
+  ThemeMode,
+  ViewMode,
+  UploadedFile,
+  ConnectedUrl,
+  TemplateVariant,
+  SectionId,
+  SectionConfig,
+  BorderRadius,
+  CardDensity,
+  SectionSpacing,
+  TemplateCustomization,
+} from './template';
+
+export {
+  DEFAULT_CUSTOMIZATION,
+  SECTION_LABELS,
+  defaultSectionConfigs,
 } from './template';

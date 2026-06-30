@@ -1,8 +1,10 @@
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen, Search, X, Plus } from "lucide-react";
 import { SectionTitle, Container, Card } from "../ui";
 import { staggerContainer, staggerItem } from "../../animations";
 import { useScrollReveal } from "../../hooks";
+import { usePortfolio } from "../../context/PortfolioContext";
 import type { CaseStudy } from "../../types";
 
 function formatIndustry(industry: string): string {
@@ -26,13 +28,94 @@ interface FeaturedCaseStudiesSectionProps {
 }
 
 export function FeaturedCaseStudiesSection({ caseStudies, onCaseStudyClick, labels }: FeaturedCaseStudiesSectionProps) {
-  if (caseStudies.length === 0) return null;
+  const { setViewMode } = usePortfolio();
   const { ref, isVisible } = useScrollReveal();
+  const [search, setSearch] = useState("");
+  const [frameworkFilter, setFrameworkFilter] = useState("");
+
+  if (caseStudies.length === 0) {
+    return (
+      <section className="py-28">
+        <Container>
+          <SectionTitle title={labels.title} subtitle={labels.subtitle} />
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <div className="w-12 h-12 rounded-full bg-primary/[0.06] flex items-center justify-center mb-4">
+              <BookOpen size={20} className="text-primary/40" />
+            </div>
+            <p className="text-sm text-muted mb-3">No case studies yet</p>
+            <button onClick={() => setViewMode("edit")} className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-primary/70 transition-colors">
+              <Plus size={12} /> Add case studies in Edit mode
+            </button>
+          </div>
+        </Container>
+      </section>
+    );
+  }
+  const allFrameworks = useMemo(() => {
+    const fws = new Set<string>();
+    caseStudies.forEach((cs) => {
+      const extracted = extractFrameworks(cs.frameworkUsed);
+      extracted.forEach((f) => fws.add(f));
+    });
+    return Array.from(fws).sort();
+  }, [caseStudies]);
+
+  const filtered = useMemo(() => {
+    let result = caseStudies;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      result = result.filter((cs) =>
+        cs.title.toLowerCase().includes(q) ||
+        cs.company.toLowerCase().includes(q) ||
+        cs.industry.toLowerCase().includes(q) ||
+        cs.executiveSummary.toLowerCase().includes(q)
+      );
+    }
+    if (frameworkFilter) {
+      result = result.filter((cs) => {
+        const fws = extractFrameworks(cs.frameworkUsed);
+        return fws.includes(frameworkFilter);
+      });
+    }
+    return result;
+  }, [caseStudies, search, frameworkFilter]);
 
   return (
-    <section id="featured-work" className="py-28">
+    <section className="py-28">
       <Container>
         <SectionTitle title={labels.title} subtitle={labels.subtitle} />
+
+        {/* Search & Filter */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8" role="search" aria-label="Filter case studies">
+          <div className="relative flex-1 max-w-xs">
+            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted/50" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search case studies..."
+              aria-label="Search case studies"
+              className="w-full pl-9 pr-8 py-2 bg-white/[0.04] border border-border rounded-lg text-xs text-on-surface placeholder:text-muted/50 focus:outline-none focus:border-border-primary"
+            />
+            {search && (
+              <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted/40 hover:text-muted transition-colors" aria-label="Clear search">
+                <X size={12} />
+              </button>
+            )}
+          </div>
+          <select
+            value={frameworkFilter}
+            onChange={(e) => setFrameworkFilter(e.target.value)}
+            aria-label="Filter by framework"
+            className="px-3 py-2 bg-white/[0.04] border border-border rounded-lg text-xs text-on-surface focus:outline-none focus:border-border-primary"
+          >
+            <option value="">All Frameworks</option>
+            {allFrameworks.map((f) => (
+              <option key={f} value={f}>{f}</option>
+            ))}
+          </select>
+          <span className="text-[10px] text-muted/60">{filtered.length} of {caseStudies.length} case studies</span>
+        </div>
 
         <motion.div
           ref={ref}
@@ -41,7 +124,7 @@ export function FeaturedCaseStudiesSection({ caseStudies, onCaseStudyClick, labe
           animate={isVisible ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
-          {caseStudies.map((cs) => {
+          {filtered.map((cs) => {
             const frameworks = extractFrameworks(cs.frameworkUsed);
             return (
               <motion.div key={cs.id} variants={staggerItem}>
@@ -102,6 +185,12 @@ export function FeaturedCaseStudiesSection({ caseStudies, onCaseStudyClick, labe
                       </div>
                     )}
 
+                    {cs.businessImpact && (
+                      <div className="text-[10px] text-muted font-medium leading-relaxed pt-1">
+                        <span className="text-muted/60">Impact: </span>
+                        {cs.businessImpact}
+                      </div>
+                    )}
                     {/* Metadata + View Details */}
                     <div className="flex items-center justify-between pt-3 mt-auto border-t border-border">
                       <span className="text-[10px] text-muted">{cs.duration}</span>

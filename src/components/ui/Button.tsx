@@ -62,6 +62,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const isDisabled = disabled || loading;
 
+    const buttonAriaLabel = loading && iconOnly && !props["aria-label"]
+      ? "Loading"
+      : undefined;
+
     return (
       <motion.button
         ref={ref}
@@ -78,10 +82,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           className
         )}
         disabled={isDisabled}
+        aria-label={buttonAriaLabel}
         {...(props as any)}
       >
         {loading ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden={iconOnly} />
         ) : icon && iconPosition === "left" ? (
           icon
         ) : null}

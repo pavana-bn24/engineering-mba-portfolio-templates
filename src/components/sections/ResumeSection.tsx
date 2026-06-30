@@ -14,7 +14,7 @@ export function ResumeSection({ resume, labels }: ResumeSectionProps) {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="resume" className="py-28 bg-white/[0.015]">
+    <section className="py-28 bg-white/[0.015]">
       <Container>
         <SectionTitle title={labels.title} subtitle={labels.subtitle} align="center" />
 
@@ -28,7 +28,7 @@ export function ResumeSection({ resume, labels }: ResumeSectionProps) {
           <motion.div variants={staggerItem}>
             <Card variant="surface" padding="md" className="text-center">
               <div className="flex flex-col items-center gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-primary/[0.06] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-primary/[0.06] flex items-center justify-center">
                   <FileText className="w-5 h-5 text-primary" />
                 </div>
 
@@ -41,7 +41,13 @@ export function ResumeSection({ resume, labels }: ResumeSectionProps) {
 
                 {resume.preview && (
                   <div className="w-full aspect-[8.5/11] rounded-lg border border-border bg-white/[0.01] overflow-hidden">
-                    <img src={resume.preview} alt="Resume preview" className="w-full h-full object-cover" />
+                    <iframe
+                      src={resume.preview}
+                      title="Resume preview"
+                      className="w-full h-full"
+                      loading="lazy"
+                      sandbox="allow-scripts allow-same-origin"
+                    />
                   </div>
                 )}
 
@@ -50,7 +56,7 @@ export function ResumeSection({ resume, labels }: ResumeSectionProps) {
                     variant="primary"
                     size="sm"
                     icon={<Download size={13} />}
-                    onClick={() => window.open(resume.url, "_blank")}
+                    onClick={() => window.open(resume.url, "_blank", "noopener,noreferrer")}
                   >
                     {labels.download}
                   </Button>
@@ -59,7 +65,7 @@ export function ResumeSection({ resume, labels }: ResumeSectionProps) {
                       variant="secondary"
                       size="sm"
                       icon={<Eye size={13} />}
-                      onClick={() => window.open(resume.url, "_blank")}
+                      onClick={() => window.open(resume.url, "_blank", "noopener,noreferrer")}
                     >
                       {labels.viewOnline}
                     </Button>

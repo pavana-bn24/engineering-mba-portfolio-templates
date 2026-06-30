@@ -1,4 +1,4 @@
-# HOW_TO_USE_TEMPLATE.md
+# How to Use the Template
 
 ## Purpose
 

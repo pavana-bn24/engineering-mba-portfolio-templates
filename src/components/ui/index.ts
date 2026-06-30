@@ -36,3 +36,6 @@ export type { FloatingButtonProps } from './FloatingButton';
 
 export { AnimatedText } from './AnimatedText';
 export type { AnimatedTextProps } from './AnimatedText';
+
+export { ConfirmDialog } from './ConfirmDialog';
+export type { ConfirmDialogProps } from './ConfirmDialog';

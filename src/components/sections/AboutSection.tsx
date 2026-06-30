@@ -17,7 +17,7 @@ export function AboutSection({ profile, careerObjective, education, aboutMeta, l
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="about" className="py-28">
+    <section className="py-28">
       <Container>
         <SectionTitle title={labels.title} subtitle={labels.subtitle} titleAs={2} />
 
@@ -79,7 +79,7 @@ export function AboutSection({ profile, careerObjective, education, aboutMeta, l
           </div>
 
           {/* Right column — meta info panel */}
-          <motion.div variants={staggerItem} className="lg:col-span-1">
+          <motion.div variants={staggerItem} className="lg:col-span-1 lg:self-start">
             <div className="lg:sticky lg:top-20 flex flex-col gap-3">
               <Card variant="surface" padding="md" hover={false}>
                 <span className="block text-[11px] font-semibold text-muted uppercase tracking-widest mb-4">{labels.details}</span>
